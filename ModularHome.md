@@ -4,13 +4,13 @@ One goal of this project was to examine the consequences of hosting multiple, st
 
 ## Design
 
-The host `Application`, defined in `pom.xml`, is `org.example.ModularApp`. It loads `ModularView.fxml`, initializing the resulting `ModularHome` controller and displaying its content. Because it implements the `Modular` interface, `ModularHome::createContent()` simply returns the view's root component: a `TabPane` with one `Tab` for each client application.
+The host `Application`, defined in `pom.xml`, is `org.example.ModularApp`. It loads `ModularView.fxml`, initializing the resulting `ModularHome` controller and displaying its content. Because it implements the `Modular` interface, the `ModularHome` method `createContent()` simply returns the view's root component: a `TabPane` with one `Tab` for each client application.
 
 A client application may be either a conventional JavaFX application or a JavaFX FXML application. For a conventional JavaFX application, `ModularHome` invokes `setContent` with the client's `createContent()` result. For a conventional JavaFX FXML application, `ModularHome` loads the relevant FXML and continues, again using the client controller's `createContent()` result.
 
 To inject controller parameters as needed, see `org.example.ModularController` for example controller factory implementations.
 
-# Running
+## Running
 
 The project requires Java 17 or later and uses Maven to load a compatible version of JavaFX locally. As it uses the [`javafx-maven-plugin`](https://github.com/openjfx/javafx-maven-plugin), it can be run from the command line like this:
 
