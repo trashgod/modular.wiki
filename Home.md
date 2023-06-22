@@ -25,7 +25,7 @@ java -p /path/to/javafx-sdk/lib:target/modular-5.0.jar -m modular/org.example.Mo
 java -p /path/to/javafx-sdk/lib --add-modules ALL-MODULE-PATH -jar target/modular-5.0.jar
 ```
 
-The first runs both JavaFX and the JAR on the module path; the second runs JavaFX on the module path and the JAR on the class path according to its manifest. Client applications began as stand-alone applications can be launched independently:
+The first runs both JavaFX and the JAR on the module path; the second runs JavaFX on the module path and the JAR on the class path according to its manifest. Client applications that began as stand-alone applications can be launched independently:
 
 ```
 java -p /path/to/javafx-sdk/lib:target/modular-5.0.jar -m modular/org.example.AboutApp
