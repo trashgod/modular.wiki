@@ -37,4 +37,9 @@ Finally, use `jlink` to create and run a custom runtime image:
 ```
 mvn javafx:jlink
 ./target/modular/bin/modular
+./target/modular/bin/java -m modular/org.example.ModularApp
+./target/modular/bin/java -m modular/org.example.AboutApp
+./target/modular/bin/java -m modular/org.example.status.StatusApp
+./target/modular/bin/java -m modular/org.example.math.ModularApp
+…
 ```
