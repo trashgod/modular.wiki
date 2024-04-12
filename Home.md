@@ -32,7 +32,7 @@ java -p /path/to/javafx-sdk/lib:target/modular-5.0.jar -m modular/org.example.Ab
 java -p /path/to/javafx-sdk/lib:target/modular-5.0.jar -m modular/org.example.status.StatusApp
 ```
 
-Finally, use `jlink` to create and run a custom runtime image:
+Use [`jlink`](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jlink.html) to create a custom runtime image that can be run from the command line:
 
 ```
 mvn javafx:jlink
@@ -42,4 +42,9 @@ mvn javafx:jlink
 ./target/modular/bin/java -m modular/org.example.status.StatusApp
 ./target/modular/bin/java -m modular/org.example.math.ModularApp
 …
+```
+Use [`jpackage`](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jpackage.html) to package a Java application containing the custom runtime image:
+
+```
+jpackage --type app-image -n Modular --runtime-image target/modular -m modular/org.example.ModularApp
 ```
